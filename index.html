@@ -27,6 +27,7 @@ button:disabled{opacity:.45;cursor:default}
 .hero .wrap{padding:32px 0 34px}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .hero p{font-weight:600;font-size:15px}
+#stamp span{display:inline-block}
 .big{font-size:clamp(64px,10vw,132px);line-height:1;letter-spacing:-1px;margin-top:6px}
 .count{text-align:right;white-space:nowrap;font-size:20px;font-weight:600}
 .count b{font:700 clamp(56px,7vw,92px)/1 var(--num);margin:0 6px}
@@ -183,7 +184,7 @@ function compute(){
  S={date,rec,start,end,left:total-passed,people,now,last,duty,q:sum(people,x=>x.q),r:now/duty}}
 /* 主標：離單位目標多少；去年只當刻度參考 */
 function goal(){return S.now<S.duty?['離目標還差',int(S.duty-S.now)]:['超過目標',int(S.now-S.duty)]}
-const timeText=()=>S.rec.t?'更新 '+stamp(S.rec.t):'資料日 '+slash(S.date);
+const times=()=>['資料日 '+slash(S.date),S.rec.t?'更新 '+stamp(S.rec.t):'無更新時間'],timeText=()=>times().join('　');
 /* 未達標不會因四捨五入顯示成 100% */
 const share=x=>(x.done?Math.round(100*x.r):Math.min(99,Math.round(100*x.r)))+'%';
 const rocYear=()=>+S.end.slice(0,4)-1911;
@@ -195,7 +196,7 @@ function render(){
  compute();
  $('dates').innerHTML=list.map(x=>'<option value="'+x+'">'+slash(x)+'</option>').join('')||'<option value="">尚無紀錄</option>';$('dates').value=selected;
  let max=Math.max(S.duty,S.last,S.now,1),at=100*S.last/max,g=goal();
- $('hero').innerHTML='<div class="hero-top"><div><p id="stamp">'+timeText()+'</p><div class="big">'+int(S.now)+'</div></div><div class="count"><div><b>'+fmt(S.q)+'</b>件</div>'+'<div class="tag">'+(S.left?'倒數<b>'+S.left+'</b>天':'期間已結束')+'</div></div></div>'
+ $('hero').innerHTML='<div class="hero-top"><div><p id="stamp">'+times().map(t=>'<span>'+t+'</span>').join('　')+'</p><div class="big">'+int(S.now)+'</div></div><div class="count"><div><b>'+fmt(S.q)+'</b>件</div>'+'<div class="tag">'+(S.left?'倒數<b>'+S.left+'</b>天':'期間已結束')+'</div></div></div>'
  +'<div class="track'+(S.last?'':' plain')+'"><i style="width:'+100*Math.max(0,S.now)/max+'%"></i>'+(S.last?'<u style="left:'+at+'%"></u><span style="'+(at>60?'right:'+(100-at)+'%':'left:'+at+'%')+'">去年 '+int(S.last)+'</span>':'')+'</div>'
  +'<div class="ends"><span>'+g[0]+'<b>'+g[1]+'</b></span><span>單位目標 '+int(S.duty)+' FYC</span></div>';
  $('body').innerHTML=S.people.map(x=>'<tr class="'+(x.lead?'lead':'')+(x.done?' done':'')+(x.none?' zero':'')+'"><td>'+esc(x.n)+'</td><td>'+fmt(x.q)+'</td><td>'+int(x.now)+'</td><td class="m"><span class="meter"><div><i style="width:'+Math.max(0,Math.min(100,100*x.r))+'%"></i></div><span>'+share(x)+'</span></span></td><td>'+(x.done?'<span class="chip">達標</span>':int(x.gap))+'</td><td class="ref'+(x.win&&x.last?' win':'')+'">'+(x.win&&x.last?'✓ ':'')+(x.known?int(x.last):'—')+'</td><td>'+(x.teamNow===null?'':int(x.teamNow))+'</td></tr>').join('');
@@ -290,7 +291,7 @@ $('save').onclick=()=>{
  if(p.kind==='last'){if(persist({...db,last:p.map})){$('entry').close();render();toast('去年參考值已更新，合計 '+int(sum(Object.values(p.map),x=>x)))}return}
  let day=$('day').value;
  if(persist({...db,days:{...db.days,[day]:{m:p.map,d:p.daily,t:Date.now()}}})){selected=day;$('entry').close();render();
-  toast('已更新到 '+md(day)+'：'+fmt(S.q)+' 件，FYC '+int(S.now))}};
+  toast('已更新 '+stamp(S.rec.t)+'：'+fmt(S.q)+' 件，FYC '+int(S.now))}};
 
 /* ───── 設定與備份 ───── */
 $('openManage').onclick=()=>$('manage').showModal();
@@ -307,14 +308,16 @@ $('restore').onchange=async()=>{
   if(raw.roster)setRoster(raw.roster);else if(!roster)throw Error('no roster');
   let x=cleanStore(raw),n=Object.keys(x.days).length,first=!before;
   if(!n&&!raw.roster)throw Error('empty');
-  if(!first&&!confirm('匯入 '+n+' 天紀錄，相同日期以備份為準'+(raw.roster?'，名單也會更新':'')+'。確認？')){setRoster(before);return}
+  if(!first&&!confirm('匯入 '+n+' 天紀錄，相同日期以有更新時間的為準'+(raw.roster?'，名單也會更新':'')+'。確認？')){setRoster(before);return}
   /* 名單變動時，去掉不在新名單的舊紀錄 */
   let keep=Object.fromEntries(Object.entries(db.days).map(([d,r])=>[d,{...r,m:Object.fromEntries(Object.entries(r.m).filter(([k])=>NAMES.has(k)))}]));
+  /* 內建或舊資料沒有更新時間，不蓋掉已貼上的報表 */
+  for(let d in x.days)if(!x.days[d].t&&keep[d]?.t)delete x.days[d];
   localStorage.setItem(ROSTER_KEY,JSON.stringify(roster));
   if(persist({v:2,days:{...keep,...x.days},period:x.period||db.period,last:x.last||db.last})){selected='';render();if($('manage').open)$('manage').close();toast('資料已匯入')}
  }catch{if(before)setRoster(before);alert(before?'資料檔格式錯誤，或不是 591 的備份。':'請選擇名單資料檔（JSON）。')}finally{$('restore').value=''}};
 /* 名單以 AES-GCM 加密內建，密碼不在程式內。解開後存在這個瀏覽器，之後不用再輸入 */
-const LOCKED={"n":600000,"salt":"WricdA91bwUvFHdffX91zw==","iv":"1uj6Tp800QbQXYjC","data":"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"};
+const LOCKED={"n":600000,"salt":"DbYGtRQ2KojocStFgpk33w==","iv":"bJ/kRGhJZTl2sWx4","data":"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"};
 $('unlock').onsubmit=async e=>{e.preventDefault();$('unlockMsg').textContent='';$('unlockBtn').disabled=true;
  try{
   let raw;
@@ -339,7 +342,7 @@ function drawPoster(){
  let pill=(x,y,w,h,f,r=h/2)=>{if(w<=0)return;c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,Math.min(r,w/2));c.fill()};
  let txt=(t,x,y,s,f=C.ink,al='left',num=false,max=984,w=600)=>{c.font=(num?700:w)+' '+s+'px '+(num?NUM:ZH);c.fillStyle=f;c.textAlign=al;c.textBaseline='alphabetic';c.fillText(String(t),x,y,max);return Math.min(max,c.measureText(String(t)).width)};
  rect(0,0,W,el.height,'#fff');rect(0,0,W,TOP-64,C.coral);
- txt('富則六 '+rocYear()+' 開門紅',M,96,54,C.white);txt(timeText(),R,92,30,C.white,'right');
+ txt('富則六 '+rocYear()+' 開門紅',M,96,54,C.white);times().forEach((t,i)=>txt(t,R,70+i*42,30,C.white,'right'));
  txt(int(S.now),M-6,324,208,C.white,'left',true,690);
  let w=txt('件',R,206,40,C.white,'right');txt(fmt(S.q),R-w-10,208,84,C.white,'right',true,220);
  /* 倒數用黃色標籤 */
