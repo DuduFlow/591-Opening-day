@@ -8,7 +8,7 @@
 <title>591 富則六通訊處｜開門紅戰情室</title>
 <style>
 :root{--coral:#00896c;--aqua:#5ac7b0;--mint:#8adeb0;--orange:#db7556;--sun:#ffcc99;--deep:#00614d;--ink:#333;--mute:#5b6a64;--line:#dcebe4;--soft:#f1f9f5;--danger:#b4383a;--good:#00705a;--num:"DIN Alternate","Bahnschrift","Arial",sans-serif}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:#eaf6f0;color:var(--ink);font:15px/1.5 "PingFang TC","Microsoft JhengHei",sans-serif}
 h1,h2,p{margin:0}h2{font-size:18px}
 .wrap{width:min(1280px,94%);margin:auto}
@@ -31,7 +31,8 @@ button:disabled{opacity:.45;cursor:default}
 .big{font-size:clamp(64px,10vw,132px);line-height:1;letter-spacing:-1px;margin-top:6px}
 .count{text-align:right;white-space:nowrap;font-size:20px;font-weight:600}
 .count b{font:700 clamp(56px,7vw,92px)/1 var(--num);margin:0 6px}
-.up{display:inline-block;color:var(--ink);background:var(--sun);border-radius:12px;padding:8px 18px;margin-top:14px;font-weight:600;font-size:18px}.up b{font:700 clamp(26px,3vw,38px)/1.1 var(--num);margin:0 4px 0 12px}
+.pair{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:16px}.pair>div{border-radius:16px;padding:16px 24px 18px;background:#fff;color:var(--ink);min-width:0}.pair>.w{background:var(--sun)}.pair h2{font-size:20px;display:flex;justify-content:space-between;align-items:baseline}.pair h2 b{font:700 34px/1 var(--num);margin-right:4px}.pair .big{font-size:clamp(48px,8.4vw,112px);margin-top:4px}.pair>.w .big{font-size:clamp(40px,6.4vw,84px);margin-top:clamp(8px,2vw,28px)}.pair small{color:inherit;font-weight:400;margin-left:8px}
+.up{display:inline-block;background:var(--sun);border-radius:12px;padding:8px 18px;margin-top:14px;font-weight:600;font-size:18px}.up b{font:700 clamp(26px,3vw,38px)/1.1 var(--num);margin:0 4px 0 12px}
 .tag{background:#fff;color:var(--ink);border-radius:12px;padding:6px 18px;margin-top:10px}.count .tag b{font-size:clamp(36px,4.4vw,56px)}.count>div:first-child b{font-size:clamp(40px,5vw,64px)}
 .track{position:relative;height:34px;border-radius:17px;background:var(--deep);margin:58px 0 10px}.track.plain{margin-top:30px}
 .track div{display:flex;height:100%;border-radius:17px;overflow:hidden}.track i{display:block;height:100%;background:var(--mint)}.track i+i,.meter i+i{background:var(--sun)!important}
@@ -49,24 +50,29 @@ th.m{text-align:left}th{vertical-align:middle}th.g{text-align:center;padding-bot
 .meter{display:grid;grid-template-columns:1fr 58px;gap:12px;align-items:center}
 .meter div{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#e3eee9}.meter i{display:block;height:100%;background:var(--orange)}.done .meter i{background:var(--coral)}
 .chip{border-radius:6px;background:var(--mint);color:var(--ink);padding:3px 11px;font:600 15px "PingFang TC","Microsoft JhengHei",sans-serif}
-.ref{color:var(--mute)}.win{color:var(--good);font-weight:700}.nil,.zero .meter span{color:#6f7a75}
+.ref{color:var(--mute)}.win{color:var(--good);font-weight:700}.nil,.zero .meter span{color:#6f7a75}tr.idle td{padding-top:3px;padding-bottom:3px;font-size:16px;color:var(--mute)}tr.idle td:first-child{font-size:15px;color:var(--mute)}tr.idle.lead td:first-child{font-size:16px;color:var(--ink)}
 
 dialog{border:0;border-radius:12px;width:min(680px,95%);padding:24px;color:inherit;box-shadow:0 24px 80px #33333340}
 dialog::backdrop{background:#33333399}dialog p{margin:10px 0}dialog h3{font-size:15px;margin:20px 0 6px}
-#output{width:min(620px,96%)}#entry{width:min(860px,96%)}
+#output{width:min(620px,96%)}#cal{width:min(920px,96%)}
 .view{height:min(66vh,720px);overflow:auto;margin-top:14px;background:var(--soft)}.view img{display:block;width:100%}
-.boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.boxes label{font-weight:600;border-top:8px solid var(--aqua);padding-top:8px}.boxes label+label{border-color:var(--sun)}.boxes small{display:block;min-height:20px;font-weight:400}
+#cal,#up{border-top:10px solid var(--aqua)}#up{border-color:var(--sun)}.calbox{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;margin-top:14px}
+#calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-content:start}#calGrid i{font-style:normal;text-align:center;color:var(--mute);font-size:13px}
+#calGrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;height:74px;padding:6px 0;line-height:1.3;background:#fff}#calGrid button b{font:700 16px var(--num)}#calGrid button span{font-size:14px}#calGrid button small{color:var(--ink);font-size:11px;font-weight:400}
+#calGrid .has{background:var(--aqua);border-color:var(--aqua)}#calGrid .now b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}#calGrid .sel{outline:3px solid var(--ink);outline-offset:-1px}#calGrid button:disabled{border-color:transparent;background:none;opacity:.35}
+#calDay,#upNow{font-size:18px;font-weight:600}#calDay small,#upNow small{display:block;font-weight:400}.list{max-height:330px;overflow:auto;margin:10px 0;border:1px solid var(--line)}.list:empty{display:none}.list .cases td,.list .cases th{padding:6px 8px;font-size:14px}.list .cases td:first-child,.list .cases th:first-child{font-size:14px;padding-left:12px}.list .close{font-size:18px;padding:0 6px;color:var(--mute)}.off td{color:#6f7a75}#cal .list .cases td:nth-child(3),#cal .list .cases th:nth-child(3){text-align:left}
+.a{background:var(--aqua);border-color:var(--aqua)}
 textarea{width:100%;height:190px;white-space:pre;resize:vertical;margin:10px 0;font-size:12px}
 .close{border:0;font-size:22px;padding:2px 9px}
-#preview{padding:13px 15px;margin:10px 0 14px;background:var(--soft);border-radius:8px;overflow-wrap:anywhere}
-#preview b{font-size:16px}#preview div+div{margin-top:5px}#preview .warn{color:#8a4b12}#preview .err{color:var(--danger);font-weight:600}
+.msg:empty{display:none}.msg{padding:13px 15px;margin:10px 0 14px;background:var(--soft);border-radius:8px;overflow-wrap:anywhere}
+.msg b{font-size:16px}.msg div+div{margin-top:5px}.msg .warn{color:#8a4b12}.msg .err{color:var(--danger);font-weight:600}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 20px;border-radius:8px;display:none;z-index:9;max-width:92%}
 @media(max-width:700px){
- .acts{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:0}.acts .primary{grid-column:1/3;order:-1}#dates{grid-column:1/3}
+ .acts{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:0}#dates{grid-column:1/3}
  .hero .wrap{padding:22px 0}.hero-top{align-items:flex-start}.count{font-size:15px}.track{height:24px}.ends{font-size:13px}.ends b{font-size:20px}
  .board{width:100%;border:0;margin-top:0}th,td{padding:8px 4px}td{font-size:14px}th{font-size:12px}
  th:first-child,td:first-child{padding-left:18px;font-size:14px}tr.lead td:first-child{padding-left:10px;font-size:14px}th:last-child,td:last-child{padding-right:10px}
- .meter{grid-template-columns:1fr}.meter div{display:none}td.m{width:auto}.boxes{grid-template-columns:1fr}textarea{height:110px}.up{font-size:14px;padding:6px 10px;white-space:nowrap}.up b{font-size:22px;margin:0 2px 0 8px}.big{font-size:54px}.hero-top{gap:10px}.count>div:first-child b{font-size:32px}.tag{padding:4px 12px}.count .tag b{font-size:32px}.chip{border-radius:6px;font-size:12px;padding:2px 6px}
+ .meter{grid-template-columns:1fr}.meter div{display:none}td.m{width:auto}.calbox{grid-template-columns:minmax(0,1fr);gap:16px}#calGrid{gap:3px}#calGrid button{height:60px;padding:4px 0}#calGrid button small{display:none}textarea{height:100px}dialog{padding:16px}.list{max-height:240px}.list .cases td,.list .cases th{padding:6px 4px;font-size:12px}.list .cases td:first-child,.list .cases th:first-child{font-size:12px;padding-left:8px}.pair{gap:8px;margin-top:10px}.pair>div{padding:10px 12px;border-radius:12px}.pair h2{font-size:14px;flex-wrap:wrap}.pair h2 b{font-size:22px}.pair .big{font-size:clamp(34px,10.4vw,48px)}.pair>.w .big{font-size:clamp(28px,8.4vw,40px)}.pair small{display:block;margin:0;font-size:12px}tr.idle td,tr.idle td:first-child{font-size:13px;padding-top:2px;padding-bottom:2px}.up{font-size:14px;padding:6px 10px;white-space:nowrap}.up b{font-size:22px;margin:0 2px 0 8px}.big{font-size:54px}.hero-top{gap:10px}.count>div:first-child b{font-size:32px}.tag{padding:4px 12px}.count .tag b{font-size:32px}.chip{border-radius:6px;font-size:12px;padding:2px 6px}
 }
 .mixbar{background:#fff;border:1px solid var(--line);margin:22px auto 0;padding:24px 24px 20px}
 .tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:18px}
@@ -91,25 +97,36 @@ textarea{width:100%;height:190px;white-space:pre;resize:vertical;margin:10px 0;f
  <strong>591 富則六通訊處　開門紅戰情室</strong>
  <div class="row push acts">
   <select id="dates" aria-label="選擇紀錄日期"></select>
-  <button id="btnMix">受理業績</button>
-  <button id="openManage">設定與備份</button>
+  <button id="btnAcc" class="a">受理業績</button>
+  <button id="btnUp" class="primary">上傳未受理</button>
+  <button id="btnMix">商品占比</button>
   <button id="btnExcel">匯出 Excel</button>
   <button id="btnOutput">群組圖片</button>
-  <button id="btnPaste">貼上報表</button>
-  <button id="btnRead" class="primary">讀取 Excel</button><input type="file" id="xlsx" hidden accept=".xlsx">
+  <button id="openManage">設定與備份</button><input type="file" id="xlsx" hidden accept=".xlsx">
  </div>
 </div></div>
 <section id="welcome" class="wrap" style="padding:80px 0;text-align:center" hidden><h1>591 富則六開門紅</h1><form id="unlock" class="row" style="justify-content:center;margin:24px 0 10px"><input id="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入密碼" aria-label="密碼" required><button class="primary" id="unlockBtn">開啟</button></form><p id="unlockMsg" role="alert" style="color:var(--danger);min-height:24px"></p><button class="close muted" id="firstImport" style="font-size:13px;font-weight:400">匯入備份檔</button></section>
 <section class="hero"><div class="wrap" id="hero"></div></section>
-<main class="wrap board"><table><thead><tr><th rowspan="2">姓名</th><th colspan="2" class="g" id="thA">受理</th><th colspan="2" class="g w">上傳未受理</th><th rowspan="2" class="m">達成</th><th rowspan="2">還差</th><th rowspan="2" class="ly">去年</th><th rowspan="2">TEAM</th></tr><tr><th class="s">件數</th><th class="s">FYC</th><th class="s w">件數</th><th class="s w">FYC</th></tr></thead><tbody id="body"></tbody></table></main>
+<main class="wrap board"><table><thead><tr><th rowspan="2">姓名</th><th colspan="2" class="g">受理</th><th colspan="2" class="g w">上傳未受理</th><th rowspan="2" class="m">達成</th><th rowspan="2">還差</th><th rowspan="2" class="ly">去年</th><th rowspan="2">TEAM</th></tr><tr><th class="s">件數</th><th class="s">FYC</th><th class="s w">件數</th><th class="s w">FYC</th></tr></thead><tbody id="body"></tbody></table></main>
 <main class="wrap" id="mix" style="padding-bottom:22px" hidden></main>
 
-<dialog id="entry">
- <div class="row"><h2>貼上報表</h2><button class="close push" data-close aria-label="關閉">×</button></div>
- <div class="boxes"><label>1　受理報表<textarea id="rawA" autocomplete="off" spellcheck="false" placeholder="在此貼上（⌘V 或 Ctrl+V）"></textarea><small id="infoA"></small></label>
- <label>2　上傳未受理<textarea id="rawU" autocomplete="off" spellcheck="false" placeholder="在此貼上（⌘V 或 Ctrl+V）"></textarea><small id="infoU"></small></label></div>
- <div id="preview"></div>
- <div class="row"><label id="dayBox">紀錄日期　<input type="date" id="day"></label><button class="primary push" id="save" disabled>更新</button></div>
+<dialog id="cal">
+ <div class="row"><h2>受理業績</h2><span class="muted" id="calSum"></span><button class="close push" data-close aria-label="關閉">×</button></div>
+ <div class="calbox"><div id="calGrid"></div>
+  <div><p id="calDay" style="margin:0"></p>
+   <div id="calList" class="list"></div>
+   <div id="calEdit" class="row"><button id="calRedo">重新貼上</button><button id="calDel" class="push" style="color:var(--danger)">刪除這天</button></div>
+   <div id="calPaste"><textarea id="rawA" autocomplete="off" spellcheck="false" aria-label="當日受理資料" placeholder="貼上這一天的受理資料（⌘V 或 Ctrl+V）"></textarea><div id="msgA" class="msg"></div>
+    <div class="row"><button data-file="A">選 Excel 檔</button><button id="calBack">取消</button><button id="saveA" class="push">儲存</button><button id="newA" class="primary">只存新的</button></div></div>
+  </div></div>
+</dialog>
+
+<dialog id="up">
+ <div class="row"><h2>上傳未受理</h2><button class="close push" data-close aria-label="關閉">×</button></div>
+ <textarea id="rawU" autocomplete="off" spellcheck="false" aria-label="上傳未受理資料" placeholder="貼上目前全部的上傳未受理（⌘V 或 Ctrl+V），會取代上一次的內容"></textarea>
+ <div id="msgU" class="msg"></div>
+ <div class="row"><button data-file="U">選 Excel 檔</button><button id="zeroU">今天沒有未受理</button><button id="saveU" class="primary push">更新</button></div>
+ <p id="upNow"></p><div id="upList" class="list"></div>
 </dialog>
 
 <dialog id="output">
@@ -122,14 +139,11 @@ textarea{width:100%;height:190px;white-space:pre;resize:vertical;margin:10px 0;f
  <h3>開門紅期間</h3>
  <div class="row"><input type="date" id="pStart" aria-label="開始日"> 至 <input type="date" id="pEnd" aria-label="截止日"><button class="primary" id="savePeriod">儲存期間</button></div>
  <p class="muted">倒數天數和每天需要的業績依這段期間計算。期間外的案件不計入。</p>
- <h3>Excel 檔案</h3>
- <div class="row"><span id="fileInfo">尚未選擇</span><button class="push" id="changeFile">更換檔案</button></div>
- <p class="muted">Excel 存檔後回到這個網頁，就會讀取最新內容。</p>
  <h3>去年參考值</h3><p id="baseInfo"></p>
- <p class="muted">要加入或更換時，把「單位、姓名、職稱、工作月、核實」名單貼到「貼上報表」的任一欄即可。</p>
+ <p class="muted">要加入或更換時，把「單位、姓名、職稱、工作月、核實」名單貼到「上傳未受理」即可，會自動辨識。</p>
  <h3>紀錄與備份</h3><p id="histInfo"></p>
- <p class="muted">清除瀏覽資料或換電腦前請先下載備份。備份含個人業績，請妥善保管。</p>
- <div class="row"><button id="backup">下載備份</button><button id="restoreBtn">匯入備份</button><input type="file" id="restore" hidden accept=".json"><button class="push" id="del" style="color:var(--danger)">刪除選定日期</button></div>
+ <p class="muted">清除瀏覽資料或換電腦前請先下載備份。備份含個人業績和遮蔽過的被保人姓名，請妥善保管。</p>
+ <div class="row"><button id="backup">下載備份</button><button id="restoreBtn">匯入備份</button><input type="file" id="restore" hidden accept=".json"></div>
 </dialog>
 <div id="toast" role="status"></div>
 
@@ -182,12 +196,21 @@ function cleanDays(obj){let out={};for(let [date,r] of Object.entries(obj)){
  return out}
 /* 助理代號歸給哪位業務員，由上傳報表的「歸計業務員」學來 */
 function cleanVia(v){return Object.fromEntries(Object.entries(v||{}).filter(([a,b])=>a.length<=20&&!NAMES.has(a)&&NAMES.has(b)))}
+const short=v=>typeof v==='string'&&v.length<=20;
+/* 受理：[被保人, 險種, 台幣金額, FYC, 業務員1, 業務員2, 他處, 件數] */
+function cleanAcc(o){let out={};for(let [d,a] of Object.entries(o||{})){if(!validDay(d)||!Array.isArray(a?.r)||!a.r.every(r=>Array.isArray(r)&&r.length===8&&[0,1,4,5].every(i=>short(r[i]))&&[2,3,6,7].every(i=>finite(r[i]))))throw Error('bad acc');out[d]={t:finite(a.t)?a.t:0,r:a.r}}return out}
+/* 未受理：[上傳日, 被保人, 險種, 件數, 保費, FYC, 歸計業務員] */
+function cleanUp(o){let out={};for(let [d,a] of Object.entries(o||{})){if(!validDay(d)||!Array.isArray(a?.r)||!a.r.every(r=>Array.isArray(r)&&r.length===7&&validDay(r[0])&&[1,2,6].every(i=>short(r[i]))&&[3,4,5].every(i=>finite(r[i]))))throw Error('bad up');out[d]={t:finite(a.t)?a.t:0,r:a.r}}return out}
 function cleanStore(x){
- if(x.v!==2)return {v:2,days:cleanDays(x),period:null,last:null};
- let p=x.period,last=null;
+ if(x.v!==2&&x.v!==3)return {v:3,acc:{},up:{},days:cleanDays(x),period:null,last:null,via:{}};
+ let p=x.period,last=null,days=cleanDays(x.days||{}),acc=cleanAcc(x.acc),up=cleanUp(x.up);
  if(p&&(!validDay(p.start)||!validDay(p.end)||p.end<=p.start))throw Error('bad period');
  if(x.last){last={};for(let [n,v] of Object.entries(x.last)){if(!finite(v))throw Error('bad last');if(NAMES.has(n))last[n]=v}}
- return {v:2,days:cleanDays(x.days||{}),period:p&&p.confirmed?{start:p.start,end:p.end,confirmed:true}:null,last,via:cleanVia(x.via)}}
+ /* 上一版的兩欄紀錄是整期累計，取最新一天接續 */
+ if(!x.acc&&!x.up){let k=Object.keys(days).filter(k=>days[k].u).sort().pop();if(k){let r=days[k];if(r.c?.length)acc[k]={t:r.t||0,r:r.c.map(([,n,code,q,prem,fyc])=>['',code,prem,fyc,n,'',0,q])};up[k]={t:r.t||0,r:(r.uc||[]).map(([d,n,code,q,prem,fyc])=>[d||k,'',code,q,prem,fyc,n])}}}
+ return {v:3,acc,up,days,period:p&&p.confirmed?{start:p.start,end:p.end,confirmed:true}:null,last,via:cleanVia(x.via)}}
+/* 同一天以較新的為準 */
+const newer=(a,b)=>{let out={...a};for(let d in b)if(!out[d]||b[d].t>=out[d].t)out[d]=b[d];return out};
 function persist(next){try{localStorage.setItem(KEY,JSON.stringify(next));db=next;return true}catch{alert('儲存失敗，請確認瀏覽器允許儲存資料，且不是無痕視窗。');return false}}
 let db;
 (function load(){
@@ -196,14 +219,22 @@ let db;
  try{stored=localStorage.getItem(KEY)}catch{}
  if(stored){try{db=cleanStore(JSON.parse(stored));db.period??=DEFAULT_PERIOD;db.last??=LAST_YEAR;return}catch{alert('已存資料無法讀取，先顯示內建資料。請匯入備份。')}}
  else try{old=cleanDays(JSON.parse(localStorage.getItem(OLD_KEY)||'{}'))}catch{}
- db={v:2,days:{...SEED,...old},period:DEFAULT_PERIOD,last:LAST_YEAR};
+ db={v:3,acc:{},up:{},days:{...SEED,...old},period:DEFAULT_PERIOD,last:LAST_YEAR,via:{}};
  if(!stored)try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}
 })();
 
 /* ───── 計算 ───── */
-let selected=Object.keys(db.days).sort().pop()||'',S;
+let selected='',S;
+const viewDates=()=>[...new Set([...Object.keys(db.acc),...Object.keys(db.up)])].filter(d=>d>=db.period.start&&d<=db.period.end).sort().reverse();
+/* 到某一天為止：受理逐日累加，未受理用當時最新的一份 */
+function view(day){
+ let acc=[],t=0,{start}=db.period;
+ for(let d of Object.keys(db.acc).sort())if(d>=start&&d<=day){acc.push(...explode(db.acc[d].r,db.via,d).rows);t=Math.max(t,db.acc[d].t)}
+ let k=Object.keys(db.up).filter(d=>d>=start&&d<=day).sort().pop(),u=k?{rows:db.up[k].r.filter(r=>NAMES.has(r[6])).map(([date,client,code,q,prem,fyc,name])=>({date,client,code,q,prem,fyc,name}))}:null;
+ if(k){dropAccepted({rows:acc},u);t=Math.max(t,db.up[k].t)}
+ return {m:tally(acc),u:u&&tally(u.rows),c:pack(acc),uc:u&&pack(u.rows),got:u&&pack(u.got),t,upDay:k}}
 function compute(){
- let {start,end}=db.period,date=selected||today(),rec=db.days[selected]||{m:{},d:null};
+ let {start,end}=db.period,date=selected||today(),rec=view(date);
  let total=span(start,end)+1,passed=Math.max(0,Math.min(total,span(start,date)+1));
  let people=GROUPS.flatMap(g=>g.map(([n,title],i)=>{
   let [q,now]=rec.m[n]||[0,0],[uq,up]=rec.u?.[n]||[0,0],known=n in db.last,last=db.last[n]||0,duty=i?DUTY_MEMBER:DUTY_LEAD;
@@ -215,6 +246,8 @@ function compute(){
 function goal(){return S.now<S.duty?['離目標還差',int(S.duty-S.now)]:['超過目標',int(S.now-S.duty)]}
 /* 未受理都受理後的差距 */
 function goalAll(){let all=S.now+S.up;return !S.rec.u||S.now>=S.duty||S.up<=0?null:all<S.duty?['加上未受理還差',int(S.duty-all)]:['加上未受理超過',int(all-S.duty)]}
+/* 未受理不是當天更新時，標出是哪天的 */
+const upNote=(a,b)=>!S.rec.upDay?a+'尚未貼上'+b:S.rec.upDay<S.date?a+md(S.rec.upDay)+' 的資料'+b:'';
 const times=()=>['資料日 '+slash(S.date),S.rec.t?'更新 '+stamp(S.rec.t):'無更新時間'],timeText=()=>times().join('　');
 /* 未達標不會因四捨五入顯示成 100% */
 const share=x=>(x.done?Math.round(100*x.r):Math.min(99,Math.round(100*x.r)))+'%';
@@ -222,22 +255,23 @@ const rocYear=()=>+S.end.slice(0,4)-1911;
 
 /* ───── 畫面 ───── */
 function render(){
- let ready=!!roster;for(let id of ['btnMix','btnRead','btnPaste','btnOutput','btnExcel'])$(id).disabled=!ready;$('hero').parentNode.hidden=document.querySelector('.board').hidden=!ready;$('welcome').hidden=ready;if(!ready)return;
- let list=Object.keys(db.days).sort().reverse();if(!db.days[selected])selected=list[0]||'';
+ let ready=!!roster;for(let id of ['btnMix','btnAcc','btnUp','btnOutput','btnExcel'])$(id).disabled=!ready;$('hero').parentNode.hidden=document.querySelector('.board').hidden=!ready;$('welcome').hidden=ready;if(!ready)return;
+ let list=viewDates();if(!list.includes(selected))selected=list[0]||'';
  compute();
  $('dates').innerHTML=list.map(x=>'<option value="'+x+'">'+slash(x)+'</option>').join('')||'<option value="">尚無紀錄</option>';$('dates').value=selected;
  let max=Math.max(S.duty,S.last,S.now+Math.max(0,S.up),1),at=100*S.last/max,g=goal(),g2=goalAll();
- $('hero').innerHTML='<div class="hero-top"><div><p id="stamp">'+times().map(t=>'<span>'+t+'</span>').join('　')+'</p><div class="big">'+int(S.now)+'</div>'+(S.rec.u?'<div class="up">上傳未受理<b>'+int(S.up)+'</b><b>'+fmt(S.uq)+'</b>件</div>':'')+'</div><div class="count"><div>'+(S.rec.u?'受理':'')+'<b>'+fmt(S.q)+'</b>件</div>'+'<div class="tag">'+(S.left?'倒數<b>'+S.left+'</b>天':'期間已結束')+'</div></div></div>'
+ $('hero').innerHTML='<div class="hero-top" style="align-items:center"><p id="stamp">'+times().map(t=>'<span>'+t+'</span>').join('　')+'</p><div class="count"><div class="tag" style="margin:0">'+(S.left?'倒數<b>'+S.left+'</b>天':'期間已結束')+'</div></div></div>'
+ +'<div class="pair"><div><h2>受理<span><b>'+fmt(S.q)+'</b>件</span></h2><div class="big">'+int(S.now)+'</div></div><div class="w"><h2><span>上傳未受理'+upNote('<small>','</small>')+'</span><span><b>'+fmt(S.uq)+'</b>件</span></h2><div class="big">'+int(S.up)+'</div></div></div>'
  +'<div class="track'+(S.last?'':' plain')+'"><div><i style="width:'+100*Math.max(0,S.now)/max+'%"></i><i style="width:'+100*Math.max(0,S.up)/max+'%"></i></div>'+(S.last?'<u style="left:'+at+'%"></u><span style="'+(at>60?'right:'+(100-at)+'%':'left:'+at+'%')+'">去年 '+int(S.last)+'</span>':'')+'</div>'
  +'<div class="ends"><span>'+g[0]+'<b>'+g[1]+'</b></span>'+(g2?'<span>'+g2[0]+'<b>'+g2[1]+'</b></span>':'')+'<span>單位目標 '+int(S.duty)+' FYC</span></div>';
- $('body').innerHTML=S.people.map(x=>'<tr class="'+(x.lead?'lead':'')+(x.done?' done':'')+(x.none?' zero':'')+'"><td>'+esc(x.n)+'</td>'+[[x.q,x.now,x.none,''],[x.uq,x.up,!x.wait,' w']].map(([q,f,nil,w])=>[fmt(q),int(f)].map(v=>'<td class="'+(nil?'nil':'')+w+'">'+(nil&&w?'':v)+'</td>').join('')).join('')+'<td class="m"><span class="meter"><div><i style="width:'+Math.max(0,Math.min(100,100*x.r))+'%"></i><i style="width:'+Math.max(0,Math.min(100-Math.max(0,100*x.r),100*x.ur))+'%"></i></div><span>'+share(x)+'</span></span></td><td>'+(x.done?'<span class="chip">達標</span>':int(x.gap))+'</td><td class="ly ref'+(x.win&&x.last?' win':'')+'">'+(x.win&&x.last?'✓ ':'')+(x.known?int(x.last):'—')+'</td><td>'+(x.teamNow===null?'':int(x.teamNow))+'</td></tr>').join('');
- document.querySelector('.board').classList.toggle('nolast',!S.last);$('thA').textContent=S.rec.u?'受理':'業績';$('pStart').value=S.start;$('pEnd').value=S.end;
+ $('body').innerHTML=S.people.map(x=>'<tr class="'+(x.lead?'lead':'')+(x.done?' done':'')+(x.none?' zero':'')+(x.none&&!x.wait?' idle':'')+'"><td>'+esc(x.n)+'</td>'+[[x.q,x.now,x.none,''],[x.uq,x.up,!x.wait,' w']].map(([q,f,nil,w])=>[fmt(q),int(f)].map(v=>'<td class="'+(nil?'nil':'')+w+'">'+(nil&&(w||!x.wait)?'':v)+'</td>').join('')).join('')+'<td class="m">'+(x.none&&!x.wait?'':'<span class="meter"><div><i style="width:'+Math.max(0,Math.min(100,100*x.r))+'%"></i><i style="width:'+Math.max(0,Math.min(100-Math.max(0,100*x.r),100*x.ur))+'%"></i></div><span>'+share(x)+'</span></span>')+'</td><td>'+(x.done?'<span class="chip">達標</span>':int(x.gap))+'</td><td class="ly ref'+(x.win&&x.last?' win':'')+'">'+(x.win&&x.last?'✓ ':'')+(x.known?int(x.last):'—')+'</td><td>'+(x.teamNow===null?'':int(x.teamNow))+'</td></tr>').join('');
+ document.querySelector('.board').classList.toggle('nolast',!S.last);$('pStart').value=S.start;$('pEnd').value=S.end;
  $('baseInfo').textContent=S.last?Object.keys(db.last).length+' 人，合計 '+int(S.last):'尚未提供，畫面先不顯示去年。';
- $('histInfo').textContent='共 '+list.length+' 天紀錄，目前選取 '+(selected?slash(selected):'無');
- $('del').disabled=!selected;renderMix()}
+ $('histInfo').textContent='受理 '+Object.keys(db.acc).length+' 天，未受理 '+Object.keys(db.up).length+' 次';
+ renderMix()}
 function toast(t){let e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',6000)}
 
-/* ───── 受理業績 ───── */
+/* ───── 商品占比 ───── */
 /* 險種代號去掉前面的年期後，依開頭字母歸類；較長的先比對 */
 const KIND={1:['AD','AJ','AI','ALA','H','M','NAF','QMR','O','SP','SI','SJ','SWI','X','WP'],2:['CI','CL','CW','CN','CM','PC','SD','SWB','SWD','SWW','SWZ','UCR'],3:['LA','LT','XDN'],4:['I','PA','SAU','SBA'],5:['F','PF','SAZ','SBC','SBD'],6:['UND','UO','UWA','VA','VC']};
 const KIND_LIST=Object.entries(KIND).flatMap(([k,a])=>a.map(p=>[p,+k])).sort((a,b)=>b[0].length-a[0].length);
@@ -248,7 +282,7 @@ const goods=code=>code.replace(/^[^A-Z]+/,'')||'未填';
 const kindOf=code=>(KIND_LIST.find(([p])=>goods(code).startsWith(p))||[0,0])[1];
 const typeOf=k=>TYPES.find(t=>t[1].includes(k));
 function mix(){
- let rows=S.rec.c;if(!rows)return null;
+ let rows=S.rec.c;if(!rows.length)return null;
  let box=()=>({q:0,prem:0,fyc:0}),all=box(),kinds=KIND_NAME.map((n,k)=>({...box(),n,k,color:typeOf(k)[2],goods:{}}));
  for(let [,,code,q,prem,fyc] of rows){let k=kinds[kindOf(code)],g=k.goods[goods(code)]??=box();for(let b of [all,k,g]){b.q+=q;b.prem+=prem;b.fyc+=fyc}}
  let base=f=>Math.max(1e-9,sum(kinds,x=>Math.max(0,x[f]))),B=base('fyc'),Q=base('q'),part=x=>{x.r=x.fyc/B;x.rq=x.q/Q;return x},order=(a,b)=>b.fyc-a.fyc||b.q-a.q;
@@ -257,10 +291,10 @@ function mix(){
  return {...all,kinds,types,rows}}
 let page='main';
 function renderMix(){
- let on=page==='mix';$('btnMix').textContent=on?'開門紅進度':'受理業績';$('mix').hidden=!on;document.querySelector('.board').hidden=on;if(!on)return;
+ let on=page==='mix';$('btnMix').textContent=on?'開門紅進度':'商品占比';$('mix').hidden=!on;document.querySelector('.board').hidden=on;if(!on)return;
  let m=mix();
  $('hero').innerHTML='<div class="hero-top"><div><p id="stamp"><span>受理業績</span>　'+times().map(t=>'<span>'+t+'</span>').join('　')+'</p><div class="big">'+int(S.now)+'</div></div><div class="count"><div><b>'+fmt(S.q)+'</b>件</div></div></div>';
- if(!m){$('mix').innerHTML='<div class="mixbar nomix">'+(selected?'這天的紀錄沒有商品資料，請再讀取一次 Excel。':'尚無紀錄')+'</div>';return}
+ if(!m){$('mix').innerHTML='<div class="mixbar nomix">'+(selected?'還沒有受理資料':'尚無紀錄')+'</div>';return}
  let k=c=>' style="--k:'+c+'"',bar=f=>'<div>'+m.types.filter(t=>t[f]>0).map(t=>'<i style="--k:'+t.color+';width:'+100*t[f]+'%"></i>').join('')+'</div>';
  let line=(x,name,cls,color)=>'<tr class="'+cls+'"'+k(color)+'><td>'+name+'</td><td>'+fmt(x.q)+'</td><td>'+int(x.prem)+'</td><td>'+int(x.fyc)+'</td><td class="m"><span class="meter"><div><i style="width:'+Math.max(0,Math.min(100,100*x.r))+'%"></i></div><span>'+pct(x.r)+'</span></span></td></tr>';
  $('mix').innerHTML='<section class="mixbar"><div class="tiles">'+m.types.map(t=>'<div class="tile"'+k(t.color)+'><h2>'+t.n+'</h2><b>'+pct(t.r)+'</b><p>'+int(t.fyc)+' FYC</p><p>'+fmt(t.q)+' 件</p></div>').join('')+'</div><div class="stack"><span>FYC</span>'+bar('r')+'<span>件數</span>'+bar('rq')+'</div></section>'
@@ -325,8 +359,8 @@ function readUpload(text){
   else r.rows.push(row)}
  return r}
 /* 受理報表一列一件；有兩位業務員時，件數、保費、FYC 各半 */
-function readAccepted(text,via){
- let col=COLA,r=blank('A');r.raw=0;r.total=null;r.n=0;
+function readAccepted(text){
+ let col=COLA,r={raws:[],bad:[],raw:0,total:null};
  for(let [no,t] of linesOf(text)){
   let a=split(t);
   if(TOTAL.test(t)){if(/總計/.test(t)){let v=a.map(toNum).filter(Number.isFinite);if(v.length>2)r.total=v[v.length-2]}continue}
@@ -334,99 +368,117 @@ function readAccepted(text,via){
   if(!/[|\t]/.test(t)){let rest=a.slice(8).join(' '),i=rest.indexOf('【'),who=(i<0?rest:rest.slice(0,i)).trim().split(' ');a=[...a.slice(0,8),who[0]||'',who.slice(1).join(''),i<0?'':rest.slice(i)]}
   let fyc=toNum(a[col.fyc]??''),prem=toNum(a[col.prem]??''),who=[a[col.n1],a[col.n2]].filter(x=>x&&toName(x)),note=a[col.note]||'';
   if(!a[col.client]||!Number.isFinite(fyc)||!Number.isFinite(prem)||!who.length||who.some(x=>/[\d【]/.test(x))){r.bad.push(no);continue}
-  r.raw+=fyc;r.n++;
-  for(let w of who){
-   let row={date:'',name:owner(w,via),client:a[col.client],code:codeOf(a[col.code]),q:1/who.length,prem:prem/who.length,fyc:fyc/who.length};
-   (NAMES.has(row.name)?r.rows:OMIT.has(row.name)?r.omit:who.length>1&&note.includes('通訊處')?r.other:r.skip).push(row)}}
+  r.raw+=fyc;r.raws.push([a[col.client].slice(0,20),codeOf(a[col.code]),prem,fyc,...[...who.slice(0,2).map(x=>toName(x).slice(0,20)),''].slice(0,2),note.includes('通訊處')?1:0,1])}
+ return r}
+/* 有兩位業務員時，件數、保費、FYC 各半 */
+function explode(raws,via,date=''){
+ let r=blank('A');
+ for(let [client,code,prem,fyc,n1,n2,office,q] of raws){let who=[n1,n2].filter(Boolean),k=who.length||1;
+  for(let w of who){let x={date,name:owner(w,via),client,code,q:q/k,prem:prem/k,fyc:fyc/k};(NAMES.has(x.name)?r.rows:OMIT.has(x.name)?r.omit:k>1&&office?r.other:r.skip).push(x)}}
  return r}
 /* 兩份報表都有的案件只算受理：同被保人、險種、業務員，金額相近（外幣換算會有小差） */
 function dropAccepted(a,u){
  let left=[...a.rows];u.got=[];
- u.rows=u.rows.filter(x=>{let i=left.findIndex(y=>y.client===x.client&&y.code===x.code&&y.name===x.name&&Math.abs(y.prem-x.prem)<=.05*Math.abs(y.prem));if(i<0)return true;left.splice(i,1);u.got.push(x);return false})}
+ u.rows=u.rows.filter(x=>{let i=left.findIndex(y=>x.client&&y.client===x.client&&y.code===x.code&&y.name===x.name&&Math.abs(y.prem-x.prem)<=.05*Math.abs(y.prem));if(i<0)return true;left.splice(i,1);u.got.push(x);return false})}
 function tally(rows){let m={};for(let x of rows){(m[x.name]??=[0,0])[0]+=x.q;m[x.name][1]+=x.fyc}return m}
-function readReport(ta,tu){
- let last=linesOf(ta+'\n'+tu);if(last.some(([,t])=>lineKind(t)==='L'))return readLast(last,([,t])=>isLast(t));
- let u=readUpload(tu),via={...db.via,...u.via},a=readAccepted(ta,via);dropAccepted(a,u);
- let r={kind:'now',a,u,via,latest:'',dup:[]},seen=new Set();
- for(let x of [...u.rows,...u.got,...u.skip,...u.omit])if(x.date>r.latest)r.latest=x.date;
- for(let x of u.rows)if(x.id){let k=x.id+'|'+(x.agent||x.name)+'|'+x.code+'|'+x.q+'|'+x.client;if(seen.has(k))r.dup.push(x.id);seen.add(k)}
- a.map=tally(a.rows);u.map=tally(u.rows);return r}
+const pack=rows=>rows.map(x=>[x.date,x.name,x.code,x.q,x.prem,x.fyc]);
 function readLast(lines,isLast){
  let r={kind:'last',map:{},gone:[],bad:[],months:new Set()};
  for(let l of lines){if(!isLast(l)){if(!/核實|工作月/.test(l[1]))r.bad.push(l[0]);continue}
   let a=split(l[1]),n=toName(a[1]);r.months.add(a[3]);if(NAMES.has(n))r.map[n]=(r.map[n]||0)+toNum(a[4]);else r.gone.push(n)}
  return r}
-let parsed=null;
-function preview(){
- parsed=null;$('save').disabled=true;$('save').textContent='更新';$('dayBox').hidden=false;$('infoA').textContent=$('infoU').textContent='';
- let ta=$('rawA').value,tu=$('rawU').value,out=[],add=(t,c='')=>out.push('<div class="'+c+'">'+t+'</div>'),show=()=>$('preview').innerHTML=out.join('');
- if(!(ta+tu).trim()){add('兩份都貼上後會直接更新，有需要確認的地方才會停下來。');return show()}
- let r=readReport(ta,tu),who=a=>[...new Set(a.map(x=>x.name))].slice(0,10).map(esc).join('、');
- if(r.kind==='last'){
-  $('dayBox').hidden=true;let v=Object.values(r.map),miss=PEOPLE.map(p=>p[0]).filter(n=>!(n in r.map));
-  add('<b>去年核實名單：'+v.length+' 人，合計 '+int(sum(v,x=>x))+'</b>');add('工作月 '+[...r.months].map(esc).join('、'));
-  if(r.gone.length)add('不在名單，不計入：'+r.gone.map(esc).join('、'));
-  if(miss.length)add('去年沒有資料：'+miss.map(esc).join('、'));
-  if(r.months.size>1)add('名單含多個工作月，請只貼一個月。','err');
-  if(r.bad.length)add('第 '+r.bad.slice(0,10).join('、')+' 行無法辨識，請確認 5 個欄位。','err');
-  if(r.months.size===1&&!r.bad.length){parsed=r;$('save').disabled=false;$('save').textContent='更新去年參考值'}
-  return show()}
- let {a,u}=r,brief=x=>fmt(sum(x.rows,y=>y.q))+' 件，FYC '+int(sum(x.rows,y=>y.fyc)),fyc=sum(a.rows,x=>x.fyc),hasA=a.n>0||a.bad.length>0,hasU=tu.trim()!=='';
- if(hasA)$('infoA').textContent=brief(a);if(hasU)$('infoU').textContent=brief(u);
- if(a.other.length)add('他處業務員的一半不計入：'+who(a.other)+'，FYC '+int(sum(a.other,x=>x.fyc)));
- if(u.got.length)add('已受理，未受理不重複計 '+u.got.length+' 筆：'+who(u.got));
- for(let [x,t] of [[a,'受理報表'],[u,'上傳未受理']]){
-  if(x.skip.length)add(t+'有不在名單的人，未計入 '+x.skip.length+' 筆，FYC '+int(sum(x.skip,y=>y.fyc))+'：'+who(x.skip),'warn');
-  if(x.omit.length)add(t+'已設定不計入：'+who(x.omit)+'，'+x.omit.length+' 筆');
-  if(x.out.length)add(t+'有 '+x.out.length+' 筆不在 '+md(db.period.start)+'–'+md(db.period.end)+' 期間，未計入，FYC '+int(sum(x.out,y=>y.fyc)),'warn')}
- if(r.dup.length)add('上傳未受理有重複的案件，仍照列計入，請核對：'+[...new Set(r.dup)].slice(0,6).map(esc).join('、'),'warn');
- if(a.total!==null&&Math.abs(a.total-a.raw)>1)add('受理明細加總 '+int(a.raw)+'，和報表總計 '+int(a.total)+' 不同。請確認沒有漏貼或重複貼。','warn');
- let day=$('day').value,sumOf=d=>sum(Object.values(db.days[d].m),x=>x[1]),before=Object.keys(db.days).filter(k=>k<day&&k>=db.period.start&&db.days[k].u).sort().pop(),old=before?sumOf(before):0;
- for(let [x,t] of [[a,'受理報表'],[u,'上傳未受理']])if(x.bad.length)add(t+'第 '+x.bad.slice(0,10).join('、')+' 行無法辨識，請確認欄位完整。','err');
- if(a.bad.length||u.bad.length);
- else if(!hasA)add('請再貼上受理報表。','err');
- else if(!a.rows.length)add('受理報表沒有可計入的明細。','err');
- else if(!validDay(day)||day<r.latest)add('報表最新一筆是 '+slash(r.latest)+'，紀錄日期不能早於這天。','err');
- else if(day<db.period.start||day>db.period.end)add('紀錄日期不在本期 '+slash(db.period.start)+'–'+slash(db.period.end)+'，請修改日期或期間。','err');
- else{
-  if(!hasU)add('請再貼上上傳未受理。如果今天沒有，直接按更新，會記為 0 件。','warn');
-  if(before){fyc<old?add('受理比 '+md(before)+' 少 '+int(old-fyc)+'。請確認貼的是整期累計。','warn'):add('受理較 '+md(before)+' 增加 '+int(fyc-old)+' FYC')}
-  let same=db.days[day]?.u?sumOf(day):0;
-  if(fyc<same)add('受理比 '+md(day)+' 已存的少 '+int(same-fyc)+'。請確認貼的是整期累計。','warn');
-  r.check=out.some(x=>x.startsWith('<div class="warn"'));
-  parsed=r;$('save').disabled=false;$('save').textContent=db.days[day]?'覆蓋 '+md(day)+' 紀錄':'更新到 '+md(day)}
- show()}
-let dayPicked=false;
-function autoSave(){if(parsed&&parsed.kind==='now'&&!parsed.check)$('save').click()}
-function autoDay(){
- if(dayPicked)return;
- let r=readReport($('rawA').value,$('rawU').value),{start,end}=db.period,t=from?iso(new Date(from.t)):today(),d=t<start?start:t>end?end:t;
- if(r.kind==='now'&&r.latest>d)d=r.latest;$('day').value=d}
-let from=null;
-/* 依內容分到正確的欄位，貼反或兩份一起貼都可以 */
-function sortText(text,home){
- let got={A:[],U:[]},now='';for(let t of text.split(/\r?\n|\r/)){let k=lineKind(t);if(k==='L')k=home;now=k||now||home;got[now].push(t)}
- return {A:got.A.join('\n').trim()&&got.A.join('\n'),U:got.U.join('\n').trim()&&got.U.join('\n')}}
-function place(text,home){let g=sortText(text,home);if(g.A)$('rawA').value=g.A;if(g.U)$('rawU').value=g.U;return g}
-function nextBox(){let e=!$('rawA').value.trim()?$('rawA'):!$('rawU').value.trim()?$('rawU'):$('save');e.focus()}
-/* text 可以是一段文字，或 Excel 讀到的 {A,U} */
-function openEntry(text='',source=null){
- from=source;$('rawA').value=$('rawU').value='';dayPicked=false;
- if(typeof text==='string'){if(text)place(text,'A')}else{$('rawA').value=text.A;$('rawU').value=text.U}
- autoDay();$('entry').showModal();preview();nextBox();if(text)autoSave()}
-$('btnPaste').onclick=()=>openEntry();
-for(let [id,home] of [['rawA','A'],['rawU','U']]){
- $(id).addEventListener('paste',e=>{let t=e.clipboardData.getData('text');if(!t.trim())return;e.preventDefault();from=null;place(t,home);autoDay();preview();nextBox();autoSave()});
- $(id).oninput=()=>{from=null;autoDay();preview()}}
-$('day').onchange=()=>{dayPicked=true;preview()};
-document.addEventListener('paste',e=>{if(!roster||document.querySelector('dialog[open]')||/INPUT|TEXTAREA/.test(e.target.tagName))return;let t=e.clipboardData.getData('text');if(t.trim()){e.preventDefault();openEntry(t)}});
-const pack=rows=>rows.map(x=>[x.date,x.name,x.code,x.q,x.prem,x.fyc]);
-$('save').onclick=()=>{
- preview();if(!parsed)return;let p=parsed;
- if(p.kind==='last'){if(persist({...db,last:p.map})){$('entry').close();render();toast('去年參考值已更新，合計 '+int(sum(Object.values(p.map),x=>x)))}return}
- let day=$('day').value;
- if(persist({...db,days:{...db.days,[day]:{m:p.a.map,u:p.u.map,d:null,t:from?.t||Date.now(),c:pack(p.a.rows),uc:pack(p.u.rows),got:pack(p.u.got)}},via:cleanVia(p.via)})){selected=day;$('entry').close();render();
-  toast('已更新 '+stamp(S.rec.t)+'：受理 '+fmt(S.q)+' 件 '+int(S.now)+'，未受理 '+fmt(S.uq)+' 件 '+int(S.up))}};
+/* ───── 受理月曆 ───── */
+const WEEK='日一二三四五六',clampDay=d=>d<db.period.start?db.period.start:d>db.period.end?db.period.end:d,rowsText=rows=>fmt(sum(rows,x=>x.q))+' 件　'+int(sum(rows,x=>x.fyc))+' FYC';
+const names=a=>[...new Set(a.map(x=>x.name))].slice(0,10).map(esc).join('、');
+let calDay='',pasting=false,pending=null;
+function openCal(day,text=''){calDay=day||clampDay(today());pasting=!!text;pending=null;$('cal').showModal();drawCal();if(text){$('rawA').value=text;readA(false)}}
+function drawCal(){
+ let {start,end}=db.period,d=addDays(start,-at(start).getDay()),out='',all=[];
+ while(d<=end||at(d).getDay()){
+  let a=db.acc[d],x=a&&explode(a.r,db.via,d).rows,off=d<start||d>end;if(x&&!off)all.push(...x);
+  out+='<button type="button" data-d="'+d+'" class="'+(x?'has ':'')+(d===calDay?'sel ':'')+(d===today()?'now':'')+'"'+(off||d>today()&&!x?' disabled':'')+' aria-label="'+md(d)+(x?' 已有資料':'')+'"><b>'+md(d)+'</b>'+(x?'<span>'+fmt(sum(x,y=>y.q))+' 件</span><small>'+int(sum(x,y=>y.fyc))+'</small>':'')+'</button>';
+  d=addDays(d,1)}
+ $('calGrid').innerHTML=[...WEEK].map(w=>'<i>'+w+'</i>').join('')+out;$('calSum').textContent='累計 '+rowsText(all);
+ let a=db.acc[calDay],x=a&&explode(a.r,db.via,calDay),show=!!a&&!pasting;
+ $('calDay').innerHTML=md(calDay)+'（'+WEEK[at(calDay).getDay()]+'）'+(x?'<small>'+rowsText(x.rows)+(a.t?'　'+stamp(a.t)+' 更新':'')+'</small>':'<small>還沒有資料</small>');
+ $('calList').hidden=$('calEdit').hidden=!show;$('calPaste').hidden=show;$('calBack').hidden=!a;
+ if(show)$('calList').innerHTML='<table class="cases"><thead><tr><th>姓名</th><th>被保人</th><th>險種</th><th>件數</th><th>FYC</th><th></th></tr></thead><tbody>'+a.r.map((r,i)=>{let e=explode([r],db.via,calDay),mine=e.rows.length;return '<tr'+(mine?'':' class="off"')+'><td>'+[r[4],r[5]].filter(Boolean).map(n=>'<span'+(NAMES.has(owner(n,db.via))?'':' class="ref"')+'>'+esc(n)+'</span>').join('／')+'</td><td>'+esc(r[0]||'—')+'</td><td>'+esc(r[1]||'未填')+'</td><td>'+fmt(sum(e.rows,y=>y.q))+'</td><td>'+int(sum(e.rows,y=>y.fyc))+'</td><td><button type="button" class="close" data-i="'+i+'" aria-label="刪除這一筆">×</button></td></tr>'}).join('')+'</tbody></table>';
+ else{$('rawA').value='';$('msgA').innerHTML='';$('saveA').hidden=$('newA').hidden=true;$('rawA').focus()}}
+$('calGrid').onclick=e=>{let b=e.target.closest('button');if(!b)return;calDay=b.dataset.d;pasting=false;pending=null;drawCal()};
+$('calList').onclick=e=>{let b=e.target.closest('[data-i]');if(!b)return;let a=db.acc[calDay],r=a.r[+b.dataset.i];
+ if(confirm('刪除 '+md(calDay)+' 的這一筆？\n'+[r[4],r[5]].filter(Boolean).join('／')+'　'+r[1]+'　FYC '+int(r[3])))saveDay(a.r.filter((_,i)=>i!==+b.dataset.i))};
+$('calRedo').onclick=()=>{pasting=true;drawCal()};$('calBack').onclick=()=>{pasting=false;drawCal()};
+$('calDel').onclick=()=>{if(confirm('刪除 '+md(calDay)+' 整天的受理資料？刪除後無法復原。'))saveDay([])};
+function saveDay(r){
+ let acc={...db.acc};if(r.length)acc[calDay]={t:Date.now(),r};else delete acc[calDay];
+ if(!persist({...db,acc}))return;pasting=false;pending=null;selected='';render();drawCal();toast(md(calDay)+(r.length?' 已儲存：'+rowsText(explode(r,db.via,calDay).rows):' 已沒有資料')+'，累計 '+fmt(S.q)+' 件　'+int(S.now)+' FYC')}
+/* 同一件：險種相同、FYC 相近、業務員和被保人相符。舊資料沒有被保人時只比其他欄位 */
+function sameCase(a,b){let w=r=>[r[4],r[5]].filter(Boolean).sort().join('|');
+ return a[1]===b[1]&&(b[0]?a[0]===b[0]&&w(a)===w(b)&&Math.abs(a[3]-b[3])<=.02*Math.abs(a[3]):[a[4],a[5]].includes(b[4])&&Math.abs(a[3]/(a[5]?2:1)-b[3])<=.02*Math.abs(b[3]))}
+function readA(auto){
+ pending=null;$('saveA').hidden=$('newA').hidden=true;let text=$('rawA').value,out=[],add=(t,c='')=>out.push('<div class="'+c+'">'+t+'</div>'),show=()=>$('msgA').innerHTML=out.join('');
+ if(!text.trim())return show();if(takeLast(text))return;
+ let r=readAccepted(text),x=explode(r.raws,db.via,calDay);
+ if(linesOf(text).some(([,t])=>lineKind(t)==='U')){add('這是上傳未受理的資料，請改按「上傳未受理」貼上。','err');return show()}
+ if(r.bad.length){add('第 '+r.bad.slice(0,10).join('、')+' 行無法辨識，請確認欄位完整。','err');return show()}
+ if(!r.raws.length){add('沒有看到受理明細，請連同標題列一起複製。','err');return show()}
+ add('<b>'+rowsText(x.rows)+'</b>');
+ if(x.other.length)add('他處業務員的一半不計入：'+names(x.other));
+ if(x.omit.length)add('已設定不計入：'+names(x.omit));
+ if(x.skip.length)add('不在名單，先不計入：'+names(x.skip)+'，FYC '+int(sum(x.skip,y=>y.fyc)),'warn');
+ if(r.total!==null&&Math.abs(r.total-r.raw)>1)add('明細加總 '+int(r.raw)+'，和報表總計 '+int(r.total)+' 不同。請確認沒有漏貼或重複貼。','warn');
+ let old=Object.entries(db.acc).filter(([d])=>d!==calDay).flatMap(([d,a])=>a.r.map(r=>({d,r}))),days=new Set(),fresh=r.raws.filter(a=>{let i=old.findIndex(o=>sameCase(a,o.r));if(i<0)return true;days.add(old[i].d);old.splice(i,1);return false}),again=r.raws.length-fresh.length;
+ if(again)add('有 '+again+' 筆已經存在 '+[...days].sort().slice(0,6).map(md).join('、')+(days.size>6?' 等日期':'')+'。'+(fresh.length?'可以只存新的 '+fresh.length+' 筆。':'這份沒有新的案件。'),'warn');
+ if(db.acc[calDay])add('會取代 '+md(calDay)+' 原本的 '+db.acc[calDay].r.length+' 筆。','warn');
+ show();pending={all:r.raws,fresh};
+ if(auto&&!out.some(x=>x.startsWith('<div class="warn"')))return saveDay(r.raws);
+ $('saveA').hidden=false;$('saveA').textContent=again?'全部存到 '+md(calDay):'存到 '+md(calDay);$('saveA').className=again?'':'primary';
+ if(again&&fresh.length){$('newA').hidden=false;$('newA').textContent='只存新的 '+fresh.length+' 筆'}}
+$('saveA').onclick=()=>pending&&saveDay(pending.all);$('newA').onclick=()=>pending&&saveDay(pending.fresh);
+$('btnAcc').onclick=()=>openCal();
+
+/* ───── 上傳未受理 ───── */
+let waiting=null;
+function openUp(text='',auto=false){waiting=null;$('rawU').value=text;$('msgU').innerHTML='';$('saveU').hidden=true;$('up').showModal();drawUp();$('rawU').focus();if(text)readU(auto)}
+function drawUp(){
+ let k=Object.keys(db.up).sort().pop(),v=k&&view(k>(viewDates()[0]||'')?k:viewDates()[0]),row=(x,c)=>'<tr'+c+'><td>'+esc(x[1])+'</td><td>'+esc(x[2]||'未填')+'</td><td>'+fmt(x[3])+'</td><td>'+int(x[5])+'</td><td>'+(c?'已受理':'')+'</td></tr>';
+ $('upNow').innerHTML=k?'目前 '+rowsText(v.uc.map(x=>({q:x[3],fyc:x[5]})))+'<small>'+(db.up[k].t?stamp(db.up[k].t)+' 更新':slash(k))+'</small>':'還沒有資料';
+ $('upList').innerHTML=k&&v.uc.length+v.got.length?'<table class="cases"><thead><tr><th>姓名</th><th>險種</th><th>件數</th><th>FYC</th><th></th></tr></thead><tbody>'+v.uc.map(x=>row(x,'')).join('')+v.got.map(x=>row(x,' class="off"')).join('')+'</tbody></table>':'';
+ $('zeroU').hidden=!!k&&!db.up[k].r.length}
+function saveUp(rows,via={}){
+ let k=clampDay(today());if(!persist({...db,up:{...db.up,[k]:{t:Date.now(),r:rows}},via:cleanVia({...db.via,...via})}))return;
+ selected='';render();$('up').close();toast('未受理已更新：'+fmt(S.uq)+' 件　'+int(S.up)+' FYC'+(S.rec.got.length?'，'+S.rec.got.length+' 筆已受理不重複計':''))}
+function readU(auto){
+ waiting=null;$('saveU').hidden=true;let text=$('rawU').value,out=[],add=(t,c='')=>out.push('<div class="'+c+'">'+t+'</div>'),show=()=>$('msgU').innerHTML=out.join('');
+ if(!text.trim())return show();if(takeLast(text))return;
+ if(linesOf(text).some(([,t])=>lineKind(t)==='A')){add('這是受理報表的資料，請改按「受理業績」貼上。','err');return show()}
+ let u=readUpload(text),seen=new Set(),dup=[];
+ for(let x of u.rows)if(x.id){let k=[x.id,x.agent||x.name,x.code,x.q,x.client].join('|');if(seen.has(k))dup.push(x.id);seen.add(k)}
+ if(u.bad.length){add('第 '+u.bad.slice(0,10).join('、')+' 行無法辨識，請確認欄位完整。','err');return show()}
+ if(!u.rows.length){add('沒有可計入的明細。','err');return show()}
+ add('<b>'+rowsText(u.rows)+'</b>');
+ if(u.skip.length)add('不在名單，未計入：'+names(u.skip)+'，FYC '+int(sum(u.skip,x=>x.fyc)),'warn');
+ if(u.omit.length)add('已設定不計入：'+names(u.omit));
+ if(u.out.length)add('有 '+u.out.length+' 筆不在 '+md(db.period.start)+'–'+md(db.period.end)+' 期間，未計入，FYC '+int(sum(u.out,x=>x.fyc)),'warn');
+ if(dup.length)add('有重複的案件，仍照列計入，請核對：'+[...new Set(dup)].slice(0,6).map(esc).join('、'),'warn');
+ show();waiting=[u.rows.map(x=>[x.date,x.client.slice(0,20),x.code,x.q,x.prem,x.fyc,x.name]),u.via];
+ if(auto&&!out.some(x=>x.startsWith('<div class="warn"')))return saveUp(...waiting);$('saveU').hidden=false}
+$('saveU').onclick=()=>waiting&&saveUp(...waiting);$('zeroU').onclick=()=>{if(confirm('把上傳未受理記為 0 件？'))saveUp([])};
+$('btnUp').onclick=()=>openUp();
+
+/* 去年核實名單貼在哪一格都可以 */
+function takeLast(text){
+ let lines=linesOf(text);if(!lines.some(([,t])=>lineKind(t)==='L'))return false;
+ let r=readLast(lines,([,t])=>isLast(t)),v=Object.values(r.map);
+ if(r.months.size>1||r.bad.length)alert(r.months.size>1?'去年名單含多個工作月，請只貼一個月。':'去年名單第 '+r.bad.slice(0,10).join('、')+' 行無法辨識，請確認 5 個欄位。');
+ else if(confirm('更新去年核實：'+v.length+' 人，合計 '+int(sum(v,x=>x))+(r.gone.length?'\n不在名單，不計入：'+r.gone.join('、'):''))&&persist({...db,last:r.map})){document.querySelectorAll('dialog[open]').forEach(d=>d.close());render();toast('去年參考值已更新，合計 '+int(sum(v,x=>x)))}
+ return true}
+for(let [id,read] of [['rawA',readA],['rawU',readU]]){
+ $(id).addEventListener('paste',e=>{let t=e.clipboardData.getData('text');if(!t.trim())return;e.preventDefault();$(id).value=t;read(true)});$(id).oninput=()=>read(false)}
+/* 沒開視窗時直接貼上：依內容開啟對應的視窗。受理要先確認日期 */
+document.addEventListener('paste',e=>{if(!roster||/INPUT|TEXTAREA/.test(e.target.tagName))return;let t=e.clipboardData.getData('text'),open=document.querySelector('dialog[open]');if(!t.trim()||open&&open.id!=='cal')return;e.preventDefault();
+ if(open){if($('calPaste').hidden){pasting=true;drawCal()}$('rawA').value=t;return readA(true)}
+ if(linesOf(t).some(([,x])=>lineKind(x)==='U'))openUp(t,true);else openCal('',t)});
 
 /* ───── 設定與備份 ───── */
 $('openManage').onclick=()=>$('manage').showModal();
@@ -441,15 +493,15 @@ $('restore').onchange=async()=>{
   let raw=JSON.parse(await $('restore').files[0].text());
   if(raw.roster&&raw.unit!==UNIT)throw Error('other unit');
   if(raw.roster)setRoster(raw.roster);else if(!roster)throw Error('no roster');
-  let x=cleanStore(raw),n=Object.keys(x.days).length,first=!before;
-  if(!n&&!raw.roster)throw Error('empty');
-  if(!first&&!confirm('匯入 '+n+' 天紀錄，相同日期以有更新時間的為準'+(raw.roster?'，名單也會更新':'')+'。確認？')){setRoster(before);return}
+  let x=cleanStore(raw),n=Object.keys(x.acc).length,first=!before;
+  if(!n&&!Object.keys(x.up).length&&!raw.roster)throw Error('empty');
+  if(!first&&!confirm('匯入 '+n+' 天受理紀錄，相同日期以較新的為準'+(raw.roster?'，名單也會更新':'')+'。確認？')){setRoster(before);return}
   /* 名單變動時，去掉不在新名單的舊紀錄 */
   let keep=Object.fromEntries(Object.entries(db.days).map(([d,r])=>[d,Object.fromEntries(Object.entries(r).map(([f,v])=>[f,f==='m'||f==='u'?Object.fromEntries(Object.entries(v).filter(([k])=>NAMES.has(k))):f==='c'||f==='uc'||f==='got'?v.filter(x=>NAMES.has(x[1])):v]))]));
   /* 內建或舊資料沒有更新時間，不蓋掉已貼上的報表 */
   for(let d in x.days)if(!x.days[d].t&&keep[d]?.t)delete x.days[d];
   localStorage.setItem(ROSTER_KEY,JSON.stringify(roster));
-  if(persist({v:2,days:{...keep,...x.days},period:x.period||db.period,last:x.last||db.last,via:{...db.via,...x.via}})){selected='';render();if($('manage').open)$('manage').close();toast('資料已匯入')}
+  if(persist({v:3,acc:newer(db.acc,x.acc),up:newer(db.up,x.up),days:{...keep,...x.days},period:x.period||db.period,last:x.last||db.last,via:{...db.via,...x.via}})){selected='';render();if($('manage').open)$('manage').close();toast('資料已匯入')}
  }catch{if(before)setRoster(before);alert(before?'資料檔格式錯誤，或不是 591 的備份。':'請選擇名單資料檔（JSON）。')}finally{$('restore').value=''}};
 /* 名單以 AES-GCM 加密內建，密碼不在程式內。解開後存在這個瀏覽器，之後不用再輸入 */
 const LOCKED={"n":600000,"salt":"gBnc6InxirO4J387U/eqpg==","iv":"Lx2HwetS2GLEsEEh","data":"Qc+Y1nM1Bq26wq3HisDmGyQ9c9BrEZbQWItpsnPaJ03dArdkLkdwfHSLuOw9bdLTttO3NtnFsX0gQplmStJ55Ylg3Vqr5Z1HrH+kAf8vr+Z7P1W5A7ndIW7A3WCWbR0pRbHDwf9PiUl17GQ9HBmZz2iXpaTvpUvlt1UGeVRZumGjkAK6FFQNhMTX9GxLKsvvq8grX84oHV9S3foA62LI7e8VQiY/2+XnnnHBI1epzVXTrC0s2ScLGCjI3Hp1T4aBTWkCxq1eWQwW0EooFY/3O6WH2ndI5esHqTjAGcGzGSgvnTph1cM2eYKhZ0w6twk1W09HDDhvrNXSisE5lfkYCV1y2PvD8+puFtrTPMgt0I+8SrVJaFRZwaYV5fM/LjFkWnQ0UTZkjxlWow1OvsNU11CLz1vJDV7fOh33WhJUSFCwSFcleBqCe8zygMKy4BqQbiFhlSwmj8gSp7IF3f4clIpeN+aorlk6EtFp+OzC7Y3ZCuPDn6rwR/oSPDE/shME5ildMnC148JmpICAJcgsMa7QQ1MuXTX9hFvH1atAU8hg5BGw5c1mw7f/2BNmx6V3GeN+vE62NNY8bUpoiJfnEUL6S4gFk0pb4VelQ4WLD+VgCQ0qKOgvxwLdCW5HClWRAgPcmdaGg1PdFHG1X8x8qpy1mkCEQt/9BnJZxm5Npo4+sm4V4jk0Nl7nfcVVCH7wur7JSdy1lHDJWXjFbmCrl4Bh1mWcOBD03pGIeoTZKasnQCFuZLmZofPjSRzNPjH4FLcqTCUnRAURqRfOOTHi8P5dfoIgHl6xaRQ5ShHRAWL1GRbCwpJqXAcUShCRnnlNQRDX6nxI7X7pGcfaWGyAX3q76fGf8O8nHc6MxO4kLL4dbPweZHSR3z7foltJcdB3kDVrhUojrAvzsenD3wz1yOGVly8GvyM8sr/mnWwaJTfc/LvpLJyibovrU+Cs2odA8pNuuDxsd8SPtNJx6c0efUcG59e61Irdonn0aTyk+qZHrvGfu961wcpAFpvyK2PlQbFvtpBrqvHfAfl8Ru5zzPkF8dhPrh7NkupXnuqqaEuxxr0/gdTzs6yH3I7tbNQIUb85XNZULuvR/XGRJv/0J07P1g78podOxpYEv3rf+z4tDwX1uO9PXH6ezz1gCeAhprcvoQVCHOc54aHkAcTZjbV0jGJFt0wUZpL99N4xAEZb1mgmTVzH7d+X5Er/yZRdDRawuFCH6vuvn0nVb1UIEO5tUo3621hL620kMU0Zy+tBeN5sYs0qi/LTAiw6e3VWYhBh6qAfKJgkF5KvGe75aunIrN07VqDKHHlURZKpF6oNH/eD1HPy+qO+EBb+TrA2mtkxrWTEhB4VKmIVhOi3X72zBajyY0qu+umR6Mv7GYad0RDVol2TNn0Rh7iyHLOuk73pV7hsEcCwCMf4931lmqwniFbJMYEJWTSdUm7rD4IajTk27C0avQbS6YFtzvT2KwGPuSWYxQiUmETQJeLVJp0ANOmZqjkGJ807K3D5Tu36cVr3Wt0JsKfX7rDSyEihJRuISgeIyv6QA63lq9AaQVwz3busP1kTvkmRAVumgqGOv5Cw+K716E4MVRXvAdQzWWIQUi1Xh5tuXrw1eVGpxdDXDCOD4VDIXy6kQpORp2YV8h5nNLO3srtPyjf4mkcpExfyOTxWOPjoCcrJSNEHFnqkzZoqLFYYPOupI73uru9X3iSlGHcvGQRlqDqz0vuqIGndShpIv5gK55fabwtmswaDqUeTQIa534Xx3YEAe1JcYIb0pIsDjN9CP5DvlGjLXraBO2YUYPGs+0LTVEuZv7cCRc7/twcF2zFf0van1dF2eJozul1Q+KDGs02MnKKaSTWiEtk5KDMY6d1mUPtuZwW3NhZQUUw/yuXrmBSGeH4eE9YzS/9hWlAbxwMADsmtVZxxj5TAl/NhTjX8oKo73ZQAB7LJL2GVIyg7mRBCO+tG9y5u1CQwkZC34yo+TL6h5GbH6kYgXrkMiHnTL7uW7iGjISRf1LzEhja1LpGdYk2MhgureAZDlC8zpbg/qA3IJDZn4P0X8StYQcDPjh1tl2sMKkPq/c6uY3xiDGIPUVkldwX6yAPUtwKFYqFnJxfa0xi6i69cRIEYP5+nYcpC7yIjLgeUFsu60P+3GZz5/IwyWzCmmfNRDysecHctvrlwE4KN8khO4Hpkzpa0imWsv7NH5WSWPuh/LKsFPGTDJswrrC/F87g+h28aFRbEfUR5iVVmq9yI34qG7JEJqDfilbnFql7Ou+W5WlS93WX4d07RaYsJtCvfSRZ8rxcOKglgaO4ATtNgq00Wp4z13vDyTZI="};
@@ -462,16 +514,16 @@ $('unlock').onsubmit=async e=>{e.preventDefault();$('unlockMsg').textContent='';
    raw=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(LOCKED.iv)},key,bytes(LOCKED.data))))
   }catch{$('unlockMsg').textContent='密碼不對，請再試一次。';return}
   setRoster(raw.roster);let x=cleanStore(raw);localStorage.setItem(ROSTER_KEY,JSON.stringify(roster));
-  if(persist({v:2,days:{...x.days,...db.days},period:x.period||db.period,last:x.last||db.last,via:{...db.via,...x.via}})){$('code').value='';selected='';render()}
+  if(persist({v:3,acc:newer(x.acc,db.acc),up:newer(x.up,db.up),days:{...x.days,...db.days},period:x.period||db.period,last:x.last||db.last,via:{...db.via,...x.via}})){$('code').value='';selected='';render()}
  }catch{alert('無法儲存資料，請確認不是無痕視窗。')}finally{$('unlockBtn').disabled=false}};
-$('del').onclick=()=>{if(selected&&confirm('刪除 '+slash(selected)+' 的紀錄？刪除後無法復原。')){let days={...db.days};delete days[selected];if(persist({...db,days})){selected='';render()}}};
 $('dates').onchange=()=>{selected=$('dates').value;render()};
 
 /* ───── 群組圖片 ───── */
 function drawPoster(){
- const C={coral:'#00896c',aqua:'#5ac7b0',mint:'#8adeb0',orange:'#db7556',sun:'#ffcc99',deep:'#00614d',white:'#ffffff',ink:'#333333',mute:'#5b6a64',line:'#dcebe4',good:'#00705a',zero:'#6f7a75'};
+ const C={coral:'#00896c',aqua:'#5ac7b0',mint:'#8adeb0',orange:'#db7556',sun:'#ffcc99',ink:'#333333',mute:'#5b6a64',line:'#dcebe4',good:'#00705a',zero:'#6f7a75',on:'#ffffff',fill:'#8adeb0',rail:'#00614d',lead:'#fff3e6',leadW:'#ffe4c9',pale:'#fffaf5',edge:'#ffd9b3',full:'#00896c',track:'#e3eee9'};
  const ZH='"PingFang TC","Microsoft JhengHei",sans-serif',NUM='"DIN Alternate","Bahnschrift","Arial",'+ZH;
- let two=!!S.rec.u,W=1080,M=40,R=1040,BAND=two?730:626,TOP=BAND+96,RH=66,el=document.createElement('canvas');el.width=W;el.height=TOP+S.people.length*RH+20;
+ /* 還沒開張的人用矮列 */
+ let idle=p=>p.none&&!p.wait,RH=p=>idle(p)?50:70,W=1080,M=40,R=1040,BAND=640,TOP=BAND+96,el=document.createElement('canvas');el.width=W;el.height=TOP+sum(S.people,RH)+20;
  let c=el.getContext('2d'),rect=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
  /* 圓角長條；太短時縮小圓角 */
  let pill=(x,y,w,h,f,r=h/2)=>{if(w<=0)return;c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,Math.min(r,w/2));c.fill()};
@@ -479,36 +531,35 @@ function drawPoster(){
  /* 受理與未受理接在同一條 */
  let bar=(x,y,w,h,a,b,ca,rail)=>{pill(x,y,w,h,rail);c.save();c.beginPath();c.roundRect(x,y,w,h,h/2);c.clip();let wa=w*Math.max(0,Math.min(1,a)),wb=Math.min(w-wa,w*Math.max(0,b));rect(x,y,wa,h,ca);rect(x+wa,y,wb,h,C.sun);c.restore()};
  rect(0,0,W,el.height,'#fff');rect(0,0,W,BAND,C.coral);
- txt('富則六 '+rocYear()+' 開門紅',M,96,54,C.white);times().forEach((t,i)=>txt(t,R,70+i*42,30,C.white,'right'));
- txt(int(S.now),M-6,324,208,C.white,'left',true,690);
- let w=txt('件',R,206,40,C.white,'right');w+=txt(fmt(S.q),R-w-10,208,84,C.white,'right',true,220);if(two)txt('受理',R-w-22,206,36,C.white,'right');
- pill(R-262,240,262,88,'#fff',18);
- if(S.left){let a='倒數',n=String(S.left);c.font='600 36px '+ZH;let aw=c.measureText(a).width,dw=c.measureText('天').width;c.font='700 74px '+NUM;let nw=c.measureText(n).width,x=R-131-(aw+dw+nw+20)/2;txt(a,x,298,36);txt(n,x+aw+10,310,74,C.ink,'left',true);txt('天',x+aw+nw+20,298,36)}else txt('期間已結束',R-131,298,38,C.ink,'center');
- /* 上傳未受理 */
- if(two){pill(M,362,R-M,84,C.sun,18);txt('上傳未受理',M+26,418,38);let x=txt('件',R-26,418,36,C.ink,'right');txt(fmt(S.uq),R-36-x,422,58,C.ink,'right',true,140);txt(int(S.up),W/2+20,422,64,C.ink,'center',true,330)}
- let D=BAND-626,max=Math.max(S.duty,S.last,S.now+Math.max(0,S.up),1),bw=R-M,lx=M+bw*S.last/max,label='去年 '+int(S.last);
- c.font='600 36px '+ZH;let lw=c.measureText(label).width;if(S.last)txt(label,Math.max(M,Math.min(R-lw,lx-2)),424+D,36,C.white);
- bar(M,460+D,bw,54,S.now/max,S.up/max,C.mint,C.deep);if(S.last)rect(lx-2,440+D,4,86,C.white);
- let g=goal(),g2=two&&goalAll(),gw=txt(g[0],M,584+D,34,C.white);txt(g[1],M+gw+12,586+D,54,C.white,'left',true);
- if(g2){let v=txt(g2[1],R,586+D,54,C.white,'right',true);txt(g2[0],R-v-12,584+D,34,C.white,'right')}else txt('單位目標 '+int(S.duty)+' FYC',R,584+D,36,C.white,'right');
+ let tw=txt('富則六 '+rocYear()+' 開門紅',M,92,54,C.on);times().forEach((t,i)=>txt(t,R,62+i*42,30,C.on,'right'));
+ /* 倒數接在標題旁 */
+ let left=S.left?'倒數 '+S.left+' 天':'已結束';c.font='600 36px '+ZH;let lw0=c.measureText(left).width;pill(M+tw+24,44,lw0+40,62,C.sun,16);txt(left,M+tw+44,88,36);
+ /* 左受理、右未受理 */
+ let box=(x,w,f,name,q,n,s,note='')=>{pill(x,134,w,226,f,22);let k=txt(name,x+26,190,38);if(note)txt(note,x+26,226,26,C.ink,'left',false,w-60,500);let u=txt('件',x+w-24,190,36,C.ink,'right');txt(fmt(q),x+w-32-u,192,58,C.ink,'right',true,150);txt(int(n),x+22,334,s,C.ink,'left',true,w-44)};
+ box(M,588,'#fff','受理',S.q,S.now,146);box(M+604,396,C.sun,'上傳未受理',S.uq,S.up,92,upNote('',''));
+ let max=Math.max(S.duty,S.last,S.now+Math.max(0,S.up),1),bw=R-M,lx=M+bw*S.last/max,label='去年 '+int(S.last);
+ c.font='600 36px '+ZH;let lw=c.measureText(label).width;if(S.last)txt(label,Math.max(M,Math.min(R-lw,lx-2)),428,36,C.on);
+ bar(M,466,bw,54,S.now/max,S.up/max,C.fill,C.rail);if(S.last)rect(lx-2,444,4,88,C.on);
+ let g=goal(),g2=goalAll(),gw=txt(g[0],M,592,34,C.on);txt(g[1],M+gw+12,594,54,C.on,'left',true);
+ if(g2){let v=txt(g2[1],R,594,54,C.on,'right',true);txt(g2[0],R-v-12,592,34,C.on,'right')}else txt('單位目標 '+int(S.duty)+' FYC',R,592,36,C.on,'right');
  /* 欄位右緣 */
- const X=two?{q:236,fyc:384,uq:462,up:596,bar:614,barW:84,pct:698,gap:810,last:920,team:R}:{q:238,fyc:398,bar:440,barW:120,pct:560,gap:710,last:872,team:R};
- rect(0,BAND,W,96,C.aqua);
- let mid=BAND+59,low=BAND+80;txt('姓名',M,mid,29);
- if(two){rect(400,BAND,206,96,C.sun);txt('受理',290,BAND+42,30,C.ink,'center');txt('上傳未受理',503,BAND+42,30,C.ink,'center');[['件',X.q],['FYC',X.fyc],['件',X.uq],['FYC',X.up]].forEach(([t,x])=>txt(t,x,low,25,C.ink,'right',false,90,500))}
- else{txt('件數',X.q,mid,29,C.ink,'right');txt('FYC',X.fyc,mid,29,C.ink,'right')}
- [['達成',X.pct],['還差',X.gap],...(S.last?[['去年',X.last]]:[]),['TEAM',X.team]].forEach(([t,x])=>txt(t,x,mid,29,C.ink,'right'));
- S.people.forEach((p,i)=>{let y=TOP+i*RH,m=y+46;
-  if(p.lead)rect(0,y,W,RH,'#fff3e6');if(two)rect(400,y,206,RH,p.lead?'#ffe4c9':'#fffaf5');
-  if(p.lead)rect(0,y,W,2,'#ffd9b3');else rect(M+24,y,R-M-24,1,C.line);
-  txt(p.n,p.lead?M:M+24,m,p.lead?37:33,C.ink,'left',false,p.lead?140:116,p.lead?600:500);
-  txt(fmt(p.q),X.q,m,32,p.none?C.zero:C.ink,'right',true,58);
-  txt(int(p.now),X.fyc,m,p.lead?38:35,p.none?C.zero:C.ink,'right',true,136);
-  if(two&&p.wait){txt(fmt(p.uq),X.uq,m,32,C.ink,'right',true,54);txt(int(p.up),X.up,m,33,C.ink,'right',true,124)}
-  txt(share(p),X.pct,y+36,32,p.none?C.zero:C.ink,'right',true,90);bar(X.bar,y+45,X.barW,10,p.r,p.ur,p.done?C.coral:C.orange,'#e3eee9');
-  if(p.done){pill(X.gap-78,y+11,78,44,C.mint,10);txt('達標',X.gap-39,y+44,29,C.ink,'center')}else txt(int(p.gap),X.gap,m,32,C.ink,'right',true,108);
-  if(S.last)txt((p.win&&p.last?'✓':'')+(p.known?int(p.last):'—'),X.last,m,30,p.win&&p.last?C.good:C.mute,'right',true,106);
-  if(p.teamNow!==null)txt(int(p.teamNow),X.team,m,32,C.ink,'right',true,100)});
+ const X={q:252,fyc:424,uq:520,up:672,bar:698,barW:86,pct:784,gap:914,last:R},Y0=448,YW=242;
+ rect(0,BAND,W,96,C.aqua);rect(Y0,BAND,YW,96,C.sun);
+ let mid=BAND+60,low=BAND+82;txt('姓名',M,mid,31);txt('受理',320,BAND+42,31,C.ink,'center');txt('上傳未受理',Y0+YW/2,BAND+42,31,C.ink,'center');
+ [['件',X.q],['FYC',X.fyc],['件',X.uq],['FYC',X.up]].forEach(([t,x])=>txt(t,x,low,26,C.ink,'right',false,90,500));
+ [['達成',X.pct],['還差',X.gap],...(S.last?[['去年',X.last]]:[])].forEach(([t,x])=>txt(t,x,mid,31,C.ink,'right'));
+ let y=TOP;
+ for(let p of S.people){let h=RH(p),z=idle(p),m=y+(z?36:48);
+  if(p.lead)rect(0,y,W,h,C.lead);rect(Y0,y,YW,h,p.lead?C.leadW:C.pale);
+  if(p.lead)rect(0,y,W,2,C.edge);else rect(M+24,y,R-M-24,1,C.line);
+  txt(p.n,p.lead?M:M+24,m,z?(p.lead?33:30):(p.lead?41:37),z&&!p.lead?C.mute:C.ink,'left',false,p.lead?150:128,p.lead?600:500);
+  if(!z){
+   txt(fmt(p.q),X.q,m,36,p.none?C.zero:C.ink,'right',true,62);txt(int(p.now),X.fyc,m,p.lead?43:40,p.none?C.zero:C.ink,'right',true,158);
+   if(p.wait){txt(fmt(p.uq),X.uq,m,36,C.ink,'right',true,62);txt(int(p.up),X.up,m,38,C.ink,'right',true,140)}
+   txt(share(p),X.pct,y+38,34,p.none?C.zero:C.ink,'right',true,96);bar(X.bar,y+48,X.barW,11,p.r,p.ur,p.done?C.full:C.orange,C.track)}
+  if(p.done){pill(X.gap-84,y+12,84,46,C.mint,10);txt('達標',X.gap-42,y+47,31,C.ink,'center')}else txt(int(p.gap),X.gap,m,z?30:36,z?C.mute:C.ink,'right',true,116);
+  if(S.last)txt((p.win&&p.last?'✓':'')+(p.known?int(p.last):'—'),X.last,m,z?30:34,p.win&&p.last?C.good:C.mute,'right',true,120);
+  y+=h}
  return el}
 let shot=null;
 function fileTime(){let d=S.rec.t?new Date(S.rec.t):null;return S.date+(d?'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0'):'')}
@@ -534,7 +585,7 @@ function excelBlob(){
  let head=['姓名','職級','受理件數','受理 FYC','未受理件數','未受理 FYC','責任額','達成率','還差','去年','TEAM 受理 FYC'],F=[0,0,0,1,0,1,1,2,1,1,1];
  let rows=S.people.map(x=>[x.lead?1:0,[x.n,x.title,x.q,x.now,x.uq,x.up,x.duty,x.r,x.gap,x.known?x.last:null,x.teamNow]]);
  let sheets=[['開門紅',[[2,['富則六 '+rocYear()+' 開門紅',null,null,timeText()]],[2,head],...rows,[2,['全處','',S.q,S.now,S.uq,S.up,S.duty,S.r,Math.max(0,S.duty-S.now),S.last,null]]],F]];
- let mx=mix();if(mx)sheets.push(['商品占比',[[2,['商品占比',null,null,timeText()]],[2,['分類','商品','件數','保費','FYC','FYC 占比']],...mx.kinds.filter(x=>x.used).flatMap(x=>[[1,[x.n,'',x.q,x.prem,x.fyc,x.r]],...x.goods.map(g=>[0,['',g.n+(g.name?' '+g.name:''),g.q,g.prem,g.fyc,g.r]])]),[2,['合計','',mx.q,mx.prem,mx.fyc,null]]],[0,0,0,1,1,2]],...[['受理明細',mx.rows],['上傳未受理',S.rec.uc]].filter(x=>x[1]).map(([t,rows])=>[t,[[2,[t,null,null,timeText()]],[2,['姓名','險種','件數','保費','FYC','分類','上傳日期']],...rows.map(([d,n,k,q,p,f])=>[0,[n,k,q,p,f,KIND_NAME[kindOf(k)],d&&slash(d)]])],[0,0,0,1,1,0,0]]));
+ let mx=mix();if(mx)sheets.push(['商品占比',[[2,['商品占比',null,null,timeText()]],[2,['分類','商品','件數','保費','FYC','FYC 占比']],...mx.kinds.filter(x=>x.used).flatMap(x=>[[1,[x.n,'',x.q,x.prem,x.fyc,x.r]],...x.goods.map(g=>[0,['',g.n+(g.name?' '+g.name:''),g.q,g.prem,g.fyc,g.r]])]),[2,['合計','',mx.q,mx.prem,mx.fyc,null]]],[0,0,0,1,1,2]],...[['受理明細',mx.rows,'受理日期'],['上傳未受理',S.rec.uc,'上傳日期']].filter(x=>x[1]).map(([t,rows,day])=>[t,[[2,[t,null,null,timeText()]],[2,['姓名','險種','件數','保費','FYC','分類',day]],...rows.map(([d,n,k,q,p,f])=>[0,[n,k,q,p,f,KIND_NAME[kindOf(k)],d&&slash(d)]])],[0,0,0,1,1,0,0]]));
  let ns='http://schemas.openxmlformats.org/',ss=ns+'spreadsheetml/2006/main',rel=ns+'officeDocument/2006/relationships',ct='application/vnd.openxmlformats-officedocument.spreadsheetml.',files={},X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
  let rels=a=>X+'<Relationships xmlns="'+ns+'package/2006/relationships">'+a.map(([t,p],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/'+t+'" Target="'+p+'"/>').join('')+'</Relationships>';
  files['[Content_Types].xml']=X+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+[['workbook','sheet.main'],['styles','styles'],...sheets.map((_,i)=>['worksheets/sheet'+(i+1),'worksheet'])].map(([p,t])=>'<Override PartName="/xl/'+p+'.xml" ContentType="'+ct+t+'+xml"/>').join('')+'</Types>';
@@ -603,44 +654,13 @@ function sheetText(rows,HEAD,NEED,COLS,width){
    a[COLS[k]]=clean(x)}
   return any?a.join('\t'):''}).join('\n')}
 
-/* 記住檔案位置，存檔後回到網頁就會重新讀取 */
-const FILE_DB='fuzeliu.591.kmh.file';
-let fileSeen=0,fileBusy=false;
-function fileStore(value){return new Promise((ok,no)=>{let q=indexedDB.open(FILE_DB,1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onerror=()=>no(q.error);
- q.onsuccess=()=>{let d=q.result,tx=d.transaction('f',value===undefined?'readonly':'readwrite'),s=tx.objectStore('f'),r=value===undefined?s.get('h'):value===null?s.delete('h'):s.put(value,'h');tx.oncomplete=()=>{d.close();ok(r.result)};tx.onerror=()=>{d.close();no(tx.error)}}})}
-async function loadExcel(file,auto=false){
- if(auto&&(file.lastModified===fileSeen||Object.values(db.days).some(r=>r.t>file.lastModified||r.t===file.lastModified&&r.u)))return;
- if(file.size>3e7)throw Error('檔案太大，請確認選到的是業績貼上表。');
- let text=await readXlsx(file);if(auto&&document.querySelector('dialog[open]'))return;
- fileSeen=file.lastModified;openEntry(text,{t:file.lastModified,name:file.name})}
-/* Excel 存檔的瞬間可能讀不到，稍等再試一次 */
-async function fromHandle(h,auto){try{await loadExcel(await h.getFile(),auto)}catch(e){if(e.name==='NotFoundError')throw e;await new Promise(r=>setTimeout(r,900));await loadExcel(await h.getFile(),auto)}}
-async function pickExcel(){
- if(!window.showOpenFilePicker)return $('xlsx').click();
- let h;try{[h]=await showOpenFilePicker({types:[{description:'Excel',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}]})}catch(e){if(e.name==='AbortError')return;return $('xlsx').click()}
- try{await fileStore(h)}catch{}
- await fromHandle(h,false);showFile()}
-async function readExcel(){
- if(fileBusy)return;fileBusy=true;
- try{
-  let h=null;try{h=await fileStore()}catch{}
-  if(!h)await pickExcel();
-  else if(await h.queryPermission({mode:'read'})==='granted'||await h.requestPermission({mode:'read'})==='granted')await fromHandle(h,false)
- }catch(e){
-  if(e.name==='NotFoundError'){try{await fileStore(null)}catch{}showFile();alert('找不到原本的 Excel，可能已搬移或改名。請再按一次「讀取 Excel」重新選擇。')}
-  else alert('Excel 讀取失敗：'+(e.message||'請確認檔案已存檔。'))}
- finally{fileBusy=false}}
-async function autoRead(){
- if(fileBusy||!NAMES.size||document.hidden||document.querySelector('dialog[open]'))return;fileBusy=true;
- try{let h=await fileStore();if(h&&await h.queryPermission({mode:'read'})==='granted')await fromHandle(h,true)}catch{}finally{fileBusy=false}}
-async function showFile(){let h=null;try{h=await fileStore()}catch{}$('fileInfo').textContent=h?h.name:'尚未選擇'}
-$('btnRead').onclick=readExcel;$('changeFile').onclick=async()=>{$('manage').close();try{await pickExcel()}catch(e){alert('Excel 讀取失敗：'+e.message)}};
-$('xlsx').onchange=async()=>{let f=$('xlsx').files[0];try{if(f)await loadExcel(f)}catch(e){alert('Excel 讀取失敗：'+e.message)}finally{$('xlsx').value=''}};
-document.addEventListener('dragover',e=>e.preventDefault());
-document.addEventListener('drop',async e=>{e.preventDefault();let f=e.dataTransfer.files[0];if(!f||!NAMES.size||document.querySelector('dialog[open]'))return;try{await loadExcel(f)}catch(x){alert('Excel 讀取失敗：'+x.message)}});
-window.addEventListener('focus',autoRead);document.addEventListener('visibilitychange',autoRead);
+let fileFor='A';
+document.querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>{fileFor=b.dataset.file;$('xlsx').click()});
+$('xlsx').onchange=async()=>{let f=$('xlsx').files[0];$('xlsx').value='';if(!f)return;
+ try{if(f.size>3e7)throw Error('檔案太大，請確認選到的是業績報表。');let t=(await readXlsx(f))[fileFor];if(!t)throw Error('這個檔案沒有'+(fileFor==='A'?'受理報表':'上傳未受理')+'的資料。');$('raw'+fileFor).value=t;fileFor==='A'?readA(true):readU(true)}catch(e){alert('Excel 讀取失敗：'+e.message)}};
+document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>e.preventDefault());
 
-render();showFile();autoRead();
+render();
 </script>
 </body>
 </html>
